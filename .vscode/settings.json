@@ -1,0 +1,9 @@
+{
+  "markdown.marp.themes": [
+    "https://raw.githubusercontent.com/mikael-ros/neobeam/7b598e537d08d7600f244d0734cb4f308c689583/css/neobeam.css",
+    "https://raw.githubusercontent.com/mikael-ros/neobeam/7b598e537d08d7600f244d0734cb4f308c689583/css/neobeam-embracket.css"
+  ],
+  "markdown.marp.html": "all",
+  "markdown.marp.exportType": "html",
+  "markdown.marp.mathTypesetting": "katex"
+}
