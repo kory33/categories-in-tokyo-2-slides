@@ -128,7 +128,7 @@ section {
 
 ---
 
-* > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうちひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
+- > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうちひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
 
 （TODO: Speculative Claim 2 について補足説明を入れる）
 
@@ -166,7 +166,8 @@ section {
 * $\rm{Hom}$との合成の自然同型
   - 今日使うのはこっち
   * > <u>**定義 4<span class="footnote">$^{(\text{[1]; 4.1.1})}$</span>.**</u> $\mathcal{C}\;$と$\;\mathcal{D}\;$を<span style="color: #888; font-size: 17px">（局所小）</span>圏、$F: \mathcal{C} \rightarrow \mathcal{D}\;$と$\;G: \mathcal{D} \rightarrow \mathcal{C}\;$を関手とする。
-  **随伴対**とは、三つ組$\;(F, G, \Phi)\;$であって、$\Phi\;$が（$c \in \rm{Ob}_\mathcal{C}\;$と$\;d \in \rm{Ob}_\mathcal{D}\;$について自然な）同型$\;\Phi_{\langle c, d \rangle}: \rm{Hom}_\mathcal{D}(F(c), d) \cong \rm{Hom}_\mathcal{C}(c, G(d))\;$を与えるものである。そのような$\;\Phi\;$が存在するとき、$F \dashv G$（$F\;$は$\;G\;$の左随伴である）という。
+  **随伴対**とは、三つ組$\;(F, G, \Phi)\;$であって、$\Phi\;$が（$c \in \rm{Ob}_\mathcal{C}\;$と$\;d \in \rm{Ob}_\mathcal{D}\;$について自然な）同型$\;\Phi_{\langle c, d \rangle}: \rm{Hom}_\mathcal{D}(F(c), d) \cong \rm{Hom}_\mathcal{C}(c, G(d))\;$を与えるものである。
+  そのような$\;\Phi\;$が存在するとき、$F \dashv G$<span style="color: #666; font-size: 80%">（$F\;$は$\;G\;$の左随伴である）</span>という。
 
 <div style="position: absolute; bottom: 60px">
 <span style="font-size: 13px">
@@ -267,7 +268,7 @@ def uncurry {A B C} (f : A -> (B -> C)): (A × B) -> C :=
 <span style="font-size: 13px">
 
 <hr style="margin: 0">
-<span class="footnote">[1]</span> 例えば、発表者の手に一番馴染んでいる Scala という言語だと、Function2 という「二変数関数の型」が特別に用意されておりこちらを使うことも多い。
+<span class="footnote">[1]</span> 例えば、発表者の手に一番馴染んでいる Scala という言語だと、Function2 という「二変数関数の型」が特別に用意されており、タプルを取る Function1 よりこちらを使うことが多い。
 
 カリー化された Function1 を Function2 に変換するのはランタイムに起こることまで考えれば厳密には uncurrying とは異なるが、
 その点を除けば同一視して差し支えないはずである。また、Scalaでは[parameter clauseを複数書けたり](https://stackoverflow.com/a/7287481)、[eta expansion](https://docs.scala-lang.org/scala3/book/fun-eta-expansion.html)という機能が存在したりしており、これまた厳密にはcurryingとは違うが、
@@ -339,7 +340,7 @@ section {
 <span style="font-size: 13px">
 
 <hr style="margin: 0">
-<span class="footnote">[1]</span> 例えば、発表者の手に一番馴染んでいる Scala という言語だと、Function2 という「二変数関数の型」が特別に用意されておりこちらを使うことも多い。
+<span class="footnote">[1]</span> 例えば、発表者の手に一番馴染んでいる Scala という言語だと、Function2 という「二変数関数の型」が特別に用意されており、タプルを取る Function1 よりこちらを使うことが多い。
 
 カリー化された Function1 を Function2 に変換するのはランタイムに起こることまで考えれば厳密には uncurrying とは異なるが、
 その点を除けば同一視して差し支えないはずである。また、Scalaでは[parameter clauseを複数書けたり](https://stackoverflow.com/a/7287481)、[eta expansion](https://docs.scala-lang.org/scala3/book/fun-eta-expansion.html)という機能が存在したりしており、これまた厳密にはcurryingとは違うが、
