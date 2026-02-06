@@ -260,6 +260,7 @@ def uncurry {A B C} (f : A -> (B -> C)): (A × B) -> C :=
   （パラメータ多相と関数型（function type）がある）プログラミング言語なら、![](./materials/lean4-curry-uncurry.png)のように、簡潔に書ける<span style="font-size: 80%; color: #888">（次ページに解説アリ）</span>
 
 <div style="opacity: 0.15">
+
 - エコシステムにもよるが、これらの関数（と実質的に等価<span class="footnote">$^{[1]}$</span>な操作）は空気のように使う
 - したがって、関数型プログラマにとっても、curry/uncurryの存在は比較的受け入れられそう
 </div>
@@ -394,13 +395,13 @@ common ではないと思うが、以前関わったプロジェクトで、「O
 
 ---
 
-Appendix B: 「情報を削減する」という見方のモデリング以外の応用は？
+<!-- header: 'Appendix B: 「情報を削減する」という見方のモデリング以外の応用は？' -->
 
 - Specification by adjointness: $\partial$ for datatypes（めっちゃ面白いので読んで）
   - One interesting application of this idea I know concerns *datatype derivatives* (Abbot, Altenkirch, Ghani, McBride, 2005; http://www.cs.nott.ac.uk/~txa/publ/jpartial.pdf) , which is a "container-like structure that has exactly one data field missing" (an abstraction of *tree zipper* (Huet, 1997)). The derivative of a container is specified as a right adjoint to product of a container in the category of linear transformations of containers (no data-field duplication or discarding), which is exactly the extension of the idea I showed today.
 
 ---
 
-Appendix C: ところでモナドの話は？？？
+<!-- header: 'Appendix C: ところでモナドの話は？？？' -->
 
 If I understand correctly, monads are very useful in either (1) giving a semantics of effectful computations (*computer scientists' view*) (2) *describing* effectful computations (*programmers' view*), and do not act as a good invitation to the theoretical side of functional programming. If one is interested in the question *what is a computation*, monads are excellent as an introductory topic. But if one is interested in *what perspective does this model give when programming*, I *think* monads don't answer that question.
