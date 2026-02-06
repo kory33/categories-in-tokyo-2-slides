@@ -40,7 +40,7 @@ blockquote {
 </style>
 
 <!-- _class: title -->
-<!-- paginate: false -->
+<!-- paginate: skip -->
 
 # 私見：関数型プログラマには、自然変換より前に<br />&nbsp;&nbsp;随伴について話すべきではなかろうか
 
@@ -51,11 +51,12 @@ blockquote {
 
 <br>
 
-> <span style="font-size: 70%">スライドソース & トークスクリプト： [https://github.com/kory33/categories-in-tokyo-2-slides](https://github.com/kory33/categories-in-tokyo-2-slides)</span>
+> <span style="font-size: 90%">スライドソース & トークスクリプト： [https://github.com/kory33/categories-in-tokyo-2-slides](https://github.com/kory33/categories-in-tokyo-2-slides)</span>
+> <span style="font-size: 70%">with help of Inkscape芸・Markdown+HTML+CSS調整芸 by <a href="https://github.com/hsjoihs">@hsjoihs</a> & <a href="https://github.com/lemoncmd">@lemoncmd</a></span>
 
 <!-- SPEAKER NOTE:
         普段の発表では、別に自分の identity を出す必要が無いと思っているので自己紹介をしないがちなんですが、
-        今回の発表は、発表者がどういう人なのかにそれなりに依存すると思うので、自己紹介から始めます。
+        今回の発表の内容は、発表者がどういう人なのかにそれなりに依存すると思うので、自己紹介から始めます。
 -->
 
 ---
@@ -83,12 +84,12 @@ blockquote {
 - 10年間ほど（うち3年弱はフルタイムの仕事として）何らかのソフトウェアを作っている
 * 一方、数学に向き合っていたのは（フルタイム換算で）3年ほど
 * mathematician というよりは computer scientist だと思うし、
-  computer scientist というよりは software engineer (*SWE-er*) の文脈に居るはず <!-- SPEAKER NOTE: 向き合った時間がすべてというわけでは当然無いが、しかし… -->
+  computer scientist というよりは software engineer (*SWE-er*) の文脈に今は居る <!-- SPEAKER NOTE: 向き合った時間がすべてというわけでは当然無いが、しかし… -->
 </div>
 
 ---
 
-TODO: 発表アブストを quote して、「教育的観点」の話をしたいということを示す（で、なんと、僕は教育の専門家ではないため、かなり speculation が入るということを断りたい…教育の専門家ではない**が、しかし、**ある種の教育というのは結構モチベーションがあるというのを次のスライドで言いたい）
+TODO: 発表アブストを quote して、「教育的観点」の話をしたいということを示す（で、なんと、僕は圏論の専門家でない上に教育の専門家でもないため、かなり speculation が入るということを断りたい…教育の専門家ではない**が、しかし、**ある種の教育というのは結構モチベーションがあるというのを次のスライドで言いたい）
 
 ---
 
@@ -100,12 +101,15 @@ section {
 </style>
 
 - 人々にはより良いソフトウェアを作ってもらいたいため、SWE-ingコミュニティに
-  数学/CSの<u>*おいしい*</u>*部分*をお届けすることにそれなりに関心がある
-  * <u>*おいしい*</u> = 「知的好奇心をくすぐられる」$\cap$「知ることが役に立つ」
-  * freer monad（`FFree`）を計算概念の面から説明する記事<span class="footnote">$^{[1]}$</span>を書いた（'25/12）
+  数学とCSの<u>*おいしい部分*</u>をお届けすることにそれなりに関心がある
+  * <u>*おいしい部分*</u> = 「知的好奇心をくすぐられる」$\cap$「知ることが役に立つ」
+  * freer monad（`FFree`）をエフェクトシステム＆計算概念の面から説明する
+    記事<span class="footnote">$^{[1]}$</span>を書いた（'25/12）
     <!-- `FFree` は effectful program の higher-order abstract syntax による構文木で… -->
-    - 圏論的には`FFree`は左Kan拡張の応用であるとも思える<span class="footnote">$^{[2]}$</span>のだが、記事では圏の話題は全くといっていいほど持ち出さず、自由代数の話をちょろっと informal にするにとどめ、計算とプログラムの話をし続けた
-      <!-- SPEAKER NOTE: 「知っている人」にはある種の左Kan拡張として説明するとすぐに説明が終わるかもしれないが、想定していた target audience ではかえって理解が難しくなるであろう -->
+    - 圏論的には`FFree`は左Kan拡張[`Lan`(haskell.org)](https://hackage-content.haskell.org/package/kan-extensions-5.2.8/docs/Data-Functor-Kan-Lan.html)の応用であるとも思える<span class="footnote">$^{[2]}$</span>
+    のだが、記事では圏の話題は全くといっていいほど持ち出さず、自由代数の話を
+    ちょろっと informal にするにとどめ、計算とプログラムの話をし続けた
+      <!-- SPEAKER NOTE: 「知っている人」には「型システムを解釈するCCCの離散化からの関手の左Kan拡張」として説明すると、モノとして何なのかというところについてはすぐに説明が終わるかもしれないが、想定していた target audience ではかえって理解が難しくなるであろう、ということで、そういう話はしていない。一方自由代数のアイデアというのはどうしても大事であるという確信があったから、informal にアイデアだけを伝えるというのを試みた。 -->
   * 「随伴の話からするといいかも」という提案はそのような文脈の上にある
 
 <div style="position: absolute; bottom: 40px">
@@ -161,9 +165,26 @@ section {
 
 - > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
 
-(TODO: Speculative Claim 2 と Corollary (?) 3 を inactive (opacity 0.15) にしたスライドを一枚挟むと transition がしやすい )
+<!-- SPEAKER NOTE: ですから、これらの、実際に実験をしてみないと当然わかりませんが、僕の感覚としては妥当に聞こえる Claim を組み合わせれば、圏論を学んで嬉しくなれそうな SWE-er に学ぶ動機を適切に与えられるのではないか、と思って、そういう話を今日しにきたわけです。（スライドをめくる） -->
 
-<!-- SPEAKER NOTE: ですから、これらの、実際に実験をしてみないと当然わかりませんが、僕の感覚としては妥当に聞こえる Claim を組み合わせれば、圏論を学んで嬉しくなれそうな人に学ぶ動機を適切に与えられるのではないか、と思って、そういう話を今日しにきたわけです。…というわけで、Categories に関係ない部分については説明したので、Categories に割と関係のある Speculative Claim 1 の話を今からしていきたいです。もしかしたら「積-冪随伴は説明されなくてもわかるよ！」という人も今のこの場には多いのかもしれませんが、ここはひとつ、仮に圏の話を何も知らない関数型プログラマ向けに話すとしたらどういう話をするか、ということについて話してみます。 -->
+---
+
+<style scoped>
+li:nth-child(n+2) {
+  opacity: 0.15
+}
+</style>
+
+<!-- paginate: hold -->
+<!-- header: 'Speculative Claims（再掲）' -->
+
+- > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
+
+- > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうちひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
+
+- > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
+
+<!-- SPEAKER NOTE: …というわけで、Categories に関係ない部分については説明したので、Categories に割と関係のある Speculative Claim 1 の話を今からしていきたいです。もしかしたら「積-冪随伴は説明されなくてもわかるよ！」という人も今のこの場には多いのかもしれませんが、ここはひとつ、仮に圏の話を何も知らない関数型プログラマ向けに話すとしたらどういう話をするか、ということについて話してみます。 -->
 
 ---
 
@@ -174,6 +195,7 @@ section {
 }
 </style>
 
+<!-- paginate: true -->
 <!-- header: '随伴関手対（普通の説明）' -->
 
 <!-- SPEAKER NOTE: とはいっても、そもそも何が説明されようとしているのか、というのを共有しないと「どうしてこの説明がうまくいくのか」というのはつかめないでしょうから、まず、「普通の」、つまり圏論の教科書を開いたらだいたい書いてあるであろう説明をしてみます。 -->
@@ -211,12 +233,9 @@ section {
 }
 </style>
 
-<!-- header: '積-冪随伴（普通の説明）' -->
-
-<!-- SPEAKER NOTE: とはいっても、そもそも何が説明されようとしているのか、というのを共有しないと「どうしてこの説明がうまくいくのか」というのはつかめないでしょうから、まず、「普通の」、つまり圏論の教科書を開いたらだいたい書いてあるであろう説明をしてみます。 -->
-
 - > <u>**定義 4<span class="footnote">$^{(\text{[1]; 4.1.1})}$</span>.**</u> $\mathcal{C}\;$と$\;\mathcal{D}\;$を<span style="color: #888; font-size: 17px">（局所小）</span>圏、$F: \mathcal{C} \rightarrow \mathcal{D}\;$と$\;G: \mathcal{D} \rightarrow \mathcal{C}\;$を関手とする。
-  **随伴対**とは、三つ組$\;(F, G, \Phi)\;$であって、$\Phi\;$が（$c \in \rm{Ob}_\mathcal{C}\;$と$\;d \in \rm{Ob}_\mathcal{D}\;$について自然な）同型$\;\Phi_{\langle c, d \rangle}: \rm{Hom}_\mathcal{D}(F(c), d) \cong \rm{Hom}_\mathcal{C}(c, G(d))\;$を与えるものである。そのような$\;\Phi\;$が存在するとき、$F \dashv G$（$F\;$は$\;G\;$の左随伴である）という。
+  **随伴対**とは、三つ組$\;(F, G, \Phi)\;$であって、$\Phi\;$が（$c \in \rm{Ob}_\mathcal{C}\;$と$\;d \in \rm{Ob}_\mathcal{D}\;$について自然な）同型$\;\Phi_{\langle c, d \rangle}: \rm{Hom}_\mathcal{D}(F(c), d) \cong \rm{Hom}_\mathcal{C}(c, G(d))\;$を与えるものである。
+  そのような$\;\Phi\;$が存在するとき、$F \dashv G$<span style="color: #666; font-size: 80%">（$F\;$は$\;G\;$の左随伴である）</span>という。
 
 - > <span style="font-size: 95%"><u>**例 5<span class="footnote">$^{(\text{[2]; 9.7の系})}$</span>.**</u> $E\;$を集合とする。
     関手$\;(-) \times E: \mathbf{Set} \rightarrow \mathbf{Set}\;$を$\;(f: A \rightarrow B) \times E\;:=\;\left(\langle a, e \rangle^{\in A \times E} \mapsto \langle f(a), e \rangle^{\in B \times E}\right)$、
@@ -270,7 +289,8 @@ section {
 </style>
 
 <!--
-変換器: https://romannurik.github.io/SlidesCodeHighlighter/?theme=idx-light&font=Ubuntu+Mono&tab=2&size=25&sel=focus
+変換器（これを直接スクリーンショットしている）: https://romannurik.github.io/SlidesCodeHighlighter/?theme=idx-light&font=Ubuntu+Mono&tab=2&size=25&sel=focus
+Lean Web: https://live.lean-lang.org/#codez=CYUwZgBAxgrgTnAnhA3gQQgIQgYQL4QAUkAXERgOtYCUEAtAHy7VmEaNHYc7W0kC8AKAgQwMAHYQAhhH5NiEiACNZTSISkAaZb0GDQkCbATJ0WXAWIQy7eVyY8W5CFUy1u1oSLGSADlIBLOFUiABsQABciLR1PCH8ggG5RaR1hCCA
 コード片：
 def curry {A B C} (f : (A × B) -> C): (A -> (B -> C)) :=
   fun a => (fun b => f (a, b))
@@ -278,7 +298,7 @@ def curry {A B C} (f : (A × B) -> C): (A -> (B -> C)) :=
 def uncurry {A B C} (f : A -> (B -> C)): (A × B) -> C :=
   fun pair => (let (a, b) := pair; f a b)
 -->
-<!-- semantically we should amalgamate uls here but the lower one is hidden so just keep it as is -->
+<!-- we ought to amalgamate uls here but the lower one is hidden so forget it -->
 - 先ほど出てきた$\;\underline{\smash{\mathrm{curry}}}\;$と$\;\underline{\smash{\mathrm{uncurry}}}\;$は、
   （パラメータ多相と関数型（function type）がある）プログラミング言語なら、![](./materials/lean4-curry-uncurry.png)のように、簡潔に書ける<span style="font-size: 80%; color: #888">（次ページに解説アリ）</span>
 
@@ -288,17 +308,19 @@ def uncurry {A B C} (f : A -> (B -> C)): (A × B) -> C :=
 - したがって、関数型プログラマにとっても、curry/uncurryの存在は比較的受け入れられそう
 </div>
 
-<div style="position: absolute; bottom: 40px; opacity: 0.15">
+<div style="position: absolute; bottom: 30px; opacity: 0.15">
 <span style="font-size: 13px">
 
 <hr style="margin: 0">
-<span class="footnote">[1]</span> 例えば、発表者の手に一番馴染んでいる Scala という言語だと、Function2 という「二変数関数の型」が特別に用意されており、タプルを取る Function1 よりこちらを使うことが多い。
-
-カリー化された Function1 を Function2 に変換するのはランタイムに起こることまで考えれば厳密には uncurrying とは異なるが、
-その点を除けば同一視して差し支えないはずである。また、Scalaでは[parameter clauseを複数書けたり](https://stackoverflow.com/a/7287481)、[eta expansion](https://docs.scala-lang.org/scala3/book/fun-eta-expansion.html)という機能が存在したりしており、これまた厳密にはcurryingとは違うが、
-これらを使っていると「頭の中でcurry化する」ことが自然に求められる。
+<span class="footnote">[1]</span> 例えば、発表者の手に一番馴染んでいる Scala という言語だと、<a href="https://www.scala-lang.org/api/current/scala/Function2.html"><code>Function2</code></a>という「二変数関数の型」が特別に用意されており、タプルを取る<a href="https://www.scala-lang.org/api/current/scala/Function1.html"><code>Function1</code></a>よりこちらを使うことが多い。
+<!-- we manually close the gap of <p>: -->
+<p style="margin-top: -5px">カリー化された<a href="https://www.scala-lang.org/api/current/scala/Function1.html"><code>Function1</code></a>を<a href="https://www.scala-lang.org/api/current/scala/Function2.html"><code>Function2</code></a>に変換するのはランタイムに起こることまで考えれば厳密には uncurrying とは異なるが、
+その点を除けば同一視して差し支えないはずである。<br>
+また、Scalaでは<a href="https://stackoverflow.com/a/7287481">parameter clauseを複数書けたり</a>、<a href="https://docs.scala-lang.org/scala3/book/fun-eta-expansion.html">eta expansion</a>という機能が存在したりしており、これまた厳密にはcurryingとは違うが、<br>
+これらを使っていると「頭の中でcurry化する」ことが自然に求められる。</p>
 </span>
 </div>
+
 
 ---
 
@@ -364,15 +386,16 @@ section {
        そこについて話します。
 -->
 
-<div style="position: absolute; bottom: 40px">
+<div style="position: absolute; bottom: 30px">
 <span style="font-size: 13px">
 
 <hr style="margin: 0">
-<span class="footnote">[1]</span> 例えば、発表者の手に一番馴染んでいる Scala という言語だと、Function2 という「二変数関数の型」が特別に用意されており、タプルを取る Function1 よりこちらを使うことが多い。
-
-カリー化された Function1 を Function2 に変換するのはランタイムに起こることまで考えれば厳密には uncurrying とは異なるが、
-その点を除けば同一視して差し支えないはずである。また、Scalaでは[parameter clauseを複数書けたり](https://stackoverflow.com/a/7287481)、[eta expansion](https://docs.scala-lang.org/scala3/book/fun-eta-expansion.html)という機能が存在したりしており、これまた厳密にはcurryingとは違うが、
-これらを使っていると「頭の中でcurry化する」ことが自然に求められる。
+<span class="footnote">[1]</span> 例えば、発表者の手に一番馴染んでいる Scala という言語だと、<a href="https://www.scala-lang.org/api/current/scala/Function2.html"><code>Function2</code></a>という「二変数関数の型」が特別に用意されており、タプルを取る<a href="https://www.scala-lang.org/api/current/scala/Function1.html"><code>Function1</code></a>よりこちらを使うことが多い。
+<!-- we manually close the gap of <p>: -->
+<p style="margin-top: -5px">カリー化された<a href="https://www.scala-lang.org/api/current/scala/Function1.html"><code>Function1</code></a>を<a href="https://www.scala-lang.org/api/current/scala/Function2.html"><code>Function2</code></a>に変換するのはランタイムに起こることまで考えれば厳密には uncurrying とは異なるが、
+その点を除けば同一視して差し支えないはずである。<br>
+また、Scalaでは<a href="https://stackoverflow.com/a/7287481">parameter clauseを複数書けたり</a>、<a href="https://docs.scala-lang.org/scala3/book/fun-eta-expansion.html">eta expansion</a>という機能が存在したりしており、これまた厳密にはcurryingとは違うが、<br>
+これらを使っていると「頭の中でcurry化する」ことが自然に求められる。</p>
 </span>
 </div>
 
@@ -396,25 +419,38 @@ section {
 直感的には、$A \rightarrow B\;$というのは、$B$の値の構築を完了しきるために必要な情報を$A$がすべて運んできている、ということだと思える。
 すると、引数側に$\;E\;$を置く、つまり、引数側に$\;E\;$ぶんの情報を新たに追加するのと同じくらい簡単にするには、結果型への要求を緩和する必要がある。
 
-つまり、別の（とても）簡単な随伴関係であるところの
+つまり、別の（とても簡単な）随伴関係であるところの
 $x + y \geq_\mathbb{Z} z  \Longleftrightarrow x \geq_\mathbb{Z} z - y$
-と似た現象が（より複雑な圏の中で）起こっている、と読むことができる。
+と似た現象が（ただの半順序より複雑な圏の中で）起こっている、と読むことができる。
+
+<!-- 整数値が「モノの情報量」を、≥ が「情報量が十分である」をモデルしていると、そのように読んでみて欲しい。 -->
+
 （footnote: 見慣れた対象であろうからと$\mathbb{Z}$を書いたが、任意の順序群で同じことが起こる）
 （footnote: 「似た」と書いたが、これと積-冪随伴の違いこそ、随伴と圏同値を隔てるものである（順序群の話は圏同値どころか圏同型を定めている）。そのような意味で、圏同値は緩い圏同型であり、随伴は緩い圏同値になっている。「どこ」が緩くなっているのかというのに着目すると違いが分かりやすい。）
 
 ---
 
-すると、積型が「情報を添加する」操作であるのに対して、関数型が（ある意味で）「情報を削減する」操作である、という見方ができる。
+- $(-) \times E\;\;\ldots\;$「情報を添加する」操作、
+  $E \rightarrow (-)\;\ldots\;$「情報を削減する<span style="font-size: 80%; color: #888">（したものを許す）</span>」操作
+  * これは、プログラマにはあまり馴染みのない、*enlightening* な視点ではなかろうか
+* この視点が「直観的に成り立つ」と伝えられるなら <u>**Speculative Claim 1**</u> も妥当であろう
+* 「なにがこの直観を支持するのか？」というところに興味を引けるなら、
+  抽象論への良い誘いになるのではないか
 
-これは、プログラマにはあまり馴染みのない、enlighteningな視点ではなかろうか。
+<!-- …というのが、今回ここに持ってきたかった話でした。ご清聴くださりありがとうございます。 -->
 
 ---
 
-まとめ
+<!-- header: 'まとめ' -->
 
 ---
 
-<!-- header: 'Appendix A: 関数型をこのように捉えてモデリングを行うことはある？' -->
+<!-- paginate: skip -->
+<!-- header: 'Bibliography' -->
+
+---
+
+<!-- header: '想定質問 A: 関数型をこのように捉えてモデリングを行うことはある？' -->
 
 common ではないと思うが、以前関わったプロジェクトで、「ObjId が欠けたオブジェクト」を `ObjId -o Obj` とモデリングしたことはある。オブジェクトの型 `O1, O2, O3, ...` が大量にあり、それぞれに「Id が欠けた部分」を定義すると定義するシンボルが二倍になり、それでもいい場面はあるかもしれないが、そうしないほうが良いという判断をしたことがある。
 
@@ -422,13 +458,25 @@ common ではないと思うが、以前関わったプロジェクトで、「O
 
 ---
 
-<!-- header: 'Appendix B: 「情報を削減する」という見方のモデリング以外の応用は？' -->
+<!-- header: '想定質問 B: 「情報を削減する」という見方のモデリング以外の応用は？' -->
 
-- Specification by adjointness: $\partial$ for datatypes（めっちゃ面白いので読んで）
-  - One interesting application of this idea I know concerns *datatype derivatives* (Abbot, Altenkirch, Ghani, McBride, 2005; http://www.cs.nott.ac.uk/~txa/publ/jpartial.pdf) , which is a "container-like structure that has exactly one data field missing" (an abstraction of *tree zipper* (Huet, 1997)). The derivative of a container is specified as a right adjoint to product of a container in the category of linear transformations of containers (no data-field duplication or discarding), which is exactly the extension of the idea I showed today.
+- Specification by adjointness
+  - 「テンソル積である」ことの普遍性/随伴による定義
+  - $\partial$ for datatypes（めっちゃ面白いので読んで～）
+    - One interesting application of this idea I know concerns *datatype derivatives* (Abbot, Altenkirch, Ghani, McBride, 2005; http://www.cs.nott.ac.uk/~txa/publ/jpartial.pdf) , which is a "container-like structure that has exactly one data field missing" (an abstraction of *tree zipper* (Huet, 1997)). The derivative of a container is specified as a right adjoint to product of a container in the category of linear transformations of containers (no data-field duplication or discarding), which is exactly the extension of the idea I showed today.
 
 ---
 
-<!-- header: 'Appendix C: ところでモナドの話は？？？' -->
+<!-- header: '想定質問 C: なぜモナドの話をしないのか？' -->
 
-If I understand correctly, monads are very useful in either (1) giving a semantics of effectful computations (*computer scientists' view*) (2) *describing* effectful computations (*programmers' view*), and do not act as a good invitation to the theoretical side of functional programming. If one is interested in the question *what is a computation*, monads are excellent as an introductory topic. But if one is interested in *what perspective does this model give when programming*, I *think* monads don't answer that question.
+Monads are very useful in either (1) giving a semantics of effectful computations (*computer scientists' view*) (2) *describing* effectful computations (*programmers' view*), and AFAIC, do not act as a good invitation to the theoretical side of functional programming. If one is interested in the question *what is a computation*, monads are excellent as an introductory topic. But if one is interested in *what perspective does this model give when programming*, monads probably don't answer that question well enough, at least not as immediately as adjoints did.
+
+---
+
+<!-- header: '想定質問 D: 自然性の話はしないでよかったのか？' -->
+
+（Wadler の結果について　internal parametricity がめっちゃ気になるというのも言及してよいかも）
+
+---
+
+<!-- header: '想定質問 E:「左随伴が情報を添加し右随伴がそのぶん消す」は一般に有効な直観？' -->
