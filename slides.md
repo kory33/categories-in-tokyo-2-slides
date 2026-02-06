@@ -29,6 +29,14 @@ blockquote {
   /* extend quote to the right */
   max-width: 98%;
 }
+
+/* When a bullet list starts with a - followed by *'s (to *not hide* the first element in the slide show),
+   Marps creates two distinct <ul> elements, leaving a margin between them (hence breaking the flow).
+   We kill the bottom margin in such a case. */
+#amalgamating-uls-container > ul {
+  margin-bottom: 0px;
+}
+
 </style>
 
 <!-- _class: title -->
@@ -70,10 +78,13 @@ blockquote {
 
 <!-- header: 'この発表の位置付け' -->
 
+<div id="amalgamating-uls-container">
+
 - 10年間ほど（うち3年弱はフルタイムの仕事として）何らかのソフトウェアを作っている
 * 一方、数学に向き合っていたのは（フルタイム換算で）3年ほど
 * mathematician というよりは computer scientist だと思うし、
   computer scientist というよりは software engineer (*SWE-er*) の文脈に居るはず <!-- SPEAKER NOTE: 向き合った時間がすべてというわけでは当然無いが、しかし… -->
+</div>
 
 ---
 
@@ -114,11 +125,15 @@ section {
 
 <!-- SPEAKER NOTE: では、この発表でどういう話をしたいか、というところなのですが、二つの、教育に関する speculative な、つまり推測に基づく claim を提示して、それについて話していくということをさせてください。それぞれについて後で補足を入れるので、まずは読み上げておくと、（読み上げる） -->
 
+<div id="amalgamating-uls-container">
+
 - > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
 
 * > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうちひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
 
 * > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
+
+</div>
 
 ---
 
@@ -164,12 +179,17 @@ section {
 <!-- SPEAKER NOTE: とはいっても、そもそも何が説明されようとしているのか、というのを共有しないと「どうしてこの説明がうまくいくのか」というのはつかめないでしょうから、まず、「普通の」、つまり圏論の教科書を開いたらだいたい書いてあるであろう説明をしてみます。 -->
 
 随伴関手対の概念はいくつか同値な定義が考えられる
-- triangle identityを満たす自然変換の組$^{(\text{[1]; 4.2.5})}$ <!-- ストリング図で書くと大変シンプルなのでこちらも好きなのですが… -->
+
+<div id="amalgamating-uls-container">
+
+- triangle identityを満たす自然変換の組<span class="footnote">$^{(\text{[1]; 4.2.5})}$</span> <!-- ストリング図で書くと大変シンプルなのでこちらも好きなのですが… -->
 * $\rm{Hom}$との合成の自然同型
   - 今日使うのはこっち
   * > <u>**定義 4<span class="footnote">$^{(\text{[1]; 4.1.1})}$</span>.**</u> $\mathcal{C}\;$と$\;\mathcal{D}\;$を<span style="color: #888; font-size: 17px">（局所小）</span>圏、$F: \mathcal{C} \rightarrow \mathcal{D}\;$と$\;G: \mathcal{D} \rightarrow \mathcal{C}\;$を関手とする。
   **随伴対**とは、三つ組$\;(F, G, \Phi)\;$であって、$\Phi\;$が（$c \in \rm{Ob}_\mathcal{C}\;$と$\;d \in \rm{Ob}_\mathcal{D}\;$について自然な）同型$\;\Phi_{\langle c, d \rangle}: \rm{Hom}_\mathcal{D}(F(c), d) \cong \rm{Hom}_\mathcal{C}(c, G(d))\;$を与えるものである。
   そのような$\;\Phi\;$が存在するとき、$F \dashv G$<span style="color: #666; font-size: 80%">（$F\;$は$\;G\;$の左随伴である）</span>という。
+
+</div>
 
 <div style="position: absolute; bottom: 60px">
 <span style="font-size: 13px">
@@ -258,12 +278,13 @@ def curry {A B C} (f : (A × B) -> C): (A -> (B -> C)) :=
 def uncurry {A B C} (f : A -> (B -> C)): (A × B) -> C :=
   fun pair => (let (a, b) := pair; f a b)
 -->
+<!-- semantically we should amalgamate uls here but the lower one is hidden so just keep it as is -->
 - 先ほど出てきた$\;\underline{\smash{\mathrm{curry}}}\;$と$\;\underline{\smash{\mathrm{uncurry}}}\;$は、
   （パラメータ多相と関数型（function type）がある）プログラミング言語なら、![](./materials/lean4-curry-uncurry.png)のように、簡潔に書ける<span style="font-size: 80%; color: #888">（次ページに解説アリ）</span>
 
 <div style="opacity: 0.15">
 
-- エコシステムにもよるが、これらの関数（と実質的に等価<span class="footnote">$^{[1]}$</span>な操作）は空気のように使う
+- 言語・エコシステムにもよるが、これらの関数（と実質的に等価<span class="footnote">$^{[1]}$</span>な操作）は空気のように使う
 - したがって、関数型プログラマにとっても、curry/uncurryの存在は比較的受け入れられそう
 </div>
 
@@ -321,14 +342,18 @@ section :is(marp-pre) {
 }
 section {
   /* push text upwards */
-  padding-bottom: 150px;
+  padding-bottom: 170px;
 }
 </style>
+
+<div id="amalgamating-uls-container">
 
 - 先ほど出てきた$\;\underline{\smash{\mathrm{curry}}}\;$と$\;\underline{\smash{\mathrm{uncurry}}}\;$は、
   （パラメータ多相と関数型（function type）がある）プログラミング言語なら、![](./materials/lean4-curry-uncurry.png)のように、簡潔に書ける<span style="font-size: 80%; color: #888"></span>
 * 言語・エコシステムにもよるが、これらの関数（と実質的に等価<span class="footnote">$^{[1]}$</span>な操作）は空気のように使う
 * したがって、関数型プログラマにとっても、curry/uncurryの存在は比較的受け入れられそう
+
+</div>
 
 <!-- SPEAKER NOTE:
        …というわけで、積と冪が随伴関係にあること自体は、（自然性を強調しなければ（Theorems for Free があるので、もちろん言語の体系によるが、実際 technical にも後回しをしてよい））十分に説得しうると思います。
