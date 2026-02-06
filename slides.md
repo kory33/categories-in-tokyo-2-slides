@@ -41,6 +41,10 @@ blockquote {
 > Categories in Tokyo 第2回集会 
 > 2026/02/07 （一日目）
 
+<br>
+
+> <span style="font-size: 70%">スライドソース & トークスクリプト： [https://github.com/kory33/categories-in-tokyo-2-slides](https://github.com/kory33/categories-in-tokyo-2-slides)</span>
+
 <!-- SPEAKER NOTE:
         普段の発表では、別に自分の identity を出す必要が無いと思っているので自己紹介をしないがちなんですが、
         今回の発表は、発表者がどういう人なのかにそれなりに依存すると思うので、自己紹介から始めます。
@@ -67,7 +71,7 @@ blockquote {
 - 10年間ほど（うち3年弱はフルタイムの仕事として）何らかのソフトウェアを作っている
 * 一方、数学に向き合っていたのは（フルタイム換算で）3年ほど
 * mathematician というよりは computer scientist だと思うし、
-  computer scientist というよりは software engineer (*SWE*) の文脈に居るはず <!-- SPEAKER NOTE: 向き合った時間がすべてというわけでは当然無いが、しかし… -->
+  computer scientist というよりは software engineer (*SWE-er*) の文脈に居るはず <!-- SPEAKER NOTE: 向き合った時間がすべてというわけでは当然無いが、しかし… -->
 
 ---
 
@@ -108,15 +112,15 @@ section {
 
 <!-- SPEAKER NOTE: では、この発表でどういう話をしたいか、というところなのですが、二つの、教育に関する speculative な、つまり推測に基づく claim を提示して、それについて話していくということをさせてください。それぞれについて後で補足を入れるので、まずは読み上げておくと、（読み上げる） -->
 
-- > <u>**Speculative Claim 1**</u>: SWE（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
+- > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
 
 * > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうちひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
 
-* > <u>**Corollary (?) 3**</u>: SWE（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
+* > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
 
 ---
 
-> <u>**Speculative Claim 1**</u>: SWE（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
+> <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
 
 （TODO: Speculative Claim 1 について補足説明を入れる。*enlightening*の話もしたい）
 
@@ -134,11 +138,11 @@ section {
 
 <!-- header: 'Speculative Claims（再掲）' -->
 
-- > <u>**Speculative Claim 1**</u>: SWE（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
+- > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
 
 - > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうちひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
 
-- > <u>**Corollary (?) 3**</u>: SWE（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
+- > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
 
 (TODO: Speculative Claim 2 と Corollary (?) 3 を inactive (opacity 0.15) にしたスライドを一枚挟むと transition がしやすい )
 
@@ -157,7 +161,7 @@ section {
 
 <!-- SPEAKER NOTE: とはいっても、そもそも何が説明されようとしているのか、というのを共有しないと「どうしてこの説明がうまくいくのか」というのはつかめないでしょうから、まず、「普通の」、つまり圏論の教科書を開いたらだいたい書いてあるであろう説明をしてみます。 -->
 
-随伴関手対の概念はいくつか同値な定義が考えられる。
+随伴関手対の概念はいくつか同値な定義が考えられる
 - triangle identityを満たす自然変換の組$^{(\text{[1]; 4.2.5})}$ <!-- ストリング図で書くと大変シンプルなのでこちらも好きなのですが… -->
 * $\rm{Hom}$との合成の自然同型
   - 今日使うのはこっち
@@ -223,3 +227,179 @@ section {
     $\;\underline{\smash{\mathrm{uncurry}}}_{\langle A, B \rangle} : \mathrm{Hom}_\mathbf{Set}(A,\;^E{B}) \cong \mathrm{Hom}_\mathbf{Set}(A \times E, B)\;$を
     $\left(h^{\;\in\;^E{B}}\right) \mapsto \left(\left(\langle a, e \rangle^{\;\in A \times E}\right) \mapsto h(e)(a)\right)^{\in\;^{A \times E}{B}}\;$として取れる。
     </span>
+
+* …というのが、よくある説明
+
+<!-- SPEAKER NOTE: …なわけです。個人的には、この積-冪随伴を見て、「あぁ、同型が確かに自然にあるなぁ、随伴という関係性に確かにぴったりはまっているんだなぁ」、とだけ思うというのは、個人的には、結構勿体ないなと感じます。それでは、どう勿体ないと思っているのか、という話をするために、もし同じ話を関数型プログラマ向けにするとしたらどういうことを話すか、というところを次に話させてください。時間の都合上、「本当にプログラマに向けて話す」場合の…多分五倍速くらいで喋らないと話せないので、ある程度話をフィルタ・圧縮して話します。 -->
+
+---
+
+<!-- header: '関数型プログラマ向けの説明 ——&nbsp;`curry`-`uncurry`' -->
+
+<style scoped>
+section :is(marp-pre) {
+  width: 100%;
+}
+section {
+  /* push text upwards */
+  padding-bottom: 150px;
+}
+</style>
+
+<!--
+変換器: https://romannurik.github.io/SlidesCodeHighlighter/?theme=idx-light&font=Ubuntu+Mono&tab=2&size=25&sel=focus
+コード片：
+def curry {A B C} (f : (A × B) -> C): (A -> (B -> C)) :=
+  fun a => (fun b => f (a, b))
+
+def uncurry {A B C} (f : A -> (B -> C)): (A × B) -> C :=
+  fun pair => (let (a, b) := pair; f a b)
+-->
+- 先ほど出てきた$\;\underline{\smash{\mathrm{curry}}}\;$と$\;\underline{\smash{\mathrm{uncurry}}}\;$は、
+  （パラメータ多相と関数型（function type）がある）プログラミング言語なら、![](./materials/lean4-curry-uncurry.png)のように、簡潔に書ける<span style="font-size: 80%; color: #888">（次ページに解説アリ）</span>
+
+<div style="opacity: 0.15">
+- エコシステムにもよるが、これらの関数（と実質的に等価<span class="footnote">$^{[1]}$</span>な操作）は空気のように使う
+- したがって、関数型プログラマにとっても、curry/uncurryの存在は比較的受け入れられそう
+</div>
+
+<div style="position: absolute; bottom: 40px; opacity: 0.15">
+<span style="font-size: 13px">
+
+<hr style="margin: 0">
+<span class="footnote">[1]</span> 例えば、発表者の手に一番馴染んでいる Scala という言語だと、Function2 という「二変数関数の型」が特別に用意されておりこちらを使うことも多い。
+
+カリー化された Function1 を Function2 に変換するのはランタイムに起こることまで考えれば厳密には uncurrying とは異なるが、
+その点を除けば同一視して差し支えないはずである。また、Scalaでは[parameter clauseを複数書けたり](https://stackoverflow.com/a/7287481)、[eta expansion](https://docs.scala-lang.org/scala3/book/fun-eta-expansion.html)という機能が存在したりしており、これまた厳密にはcurryingとは違うが、
+これらを使っていると「頭の中でcurry化する」ことが自然に求められる。
+</span>
+</div>
+
+---
+
+<img src="./materials/lean4-curry-local-environment.png" style="width: 100%; max-width: 100%" />
+<div style="margin: 0 auto">
+
+`curry`を実装している最中の型環境（*typing environment*）
+</div>
+
+<!-- SPEAKER NOTE:
+    - 「コードを書こうとしている位置でどんな変数が使えるか」という情報を (local) (typing) environment という。
+      Lean 4 だと InfoView という（画像右側の）タブに、カーソル位置での environment を表示できる。
+    - 引数として変数を受け取ると、その変数は local environment に追加される。
+    - ところで、関数型 `A => B => C` の値を実装するときには、
+      `a: A` を引数に取って、その後 `b: B` を引数に取って最終的に `C` を返す関数を書くので、
+      local environment に `a: A` と `b: B` がある状態で `C` を返すコードを書くことになる。
+      これには `f: (A, B) => C` という形で関数があれば十分である、というのが curry で起こっていることである。
+    - 命題論理での証明と同じ（カリー・ハワード対応）
+    - 一方、`pair: (A, B)` を引数に一度取ったら、これを分解して `a: A` と `b: B` を local environment に追加できる。
+      これにより、`f: (A, B) => C` という形の関数を使うことができる、というのが uncurry で起こっていることである。
+-->
+
+---
+
+<img src="./materials/lean4-uncurry-local-environment.png" style="width: 100%; max-width: 100%" />
+<div style="margin: 0 auto">
+
+`uncurry`を実装している最中の型環境（*typing environment*）
+</div>
+
+<!-- SPEAKER NOTE:
+    - 一方、`pair: (A, B)` を引数に一度取ったら、これを分解して `a: A` と `b: B` を local environment に追加できる。
+      これにより、`f: (A, B) => C` という形の関数を使うことができる、というのが uncurry で起こっていることである。
+-->
+
+---
+
+<style scoped>
+section :is(marp-pre) {
+  width: 100%;
+}
+section {
+  /* push text upwards */
+  padding-bottom: 150px;
+}
+</style>
+
+- 先ほど出てきた$\;\underline{\smash{\mathrm{curry}}}\;$と$\;\underline{\smash{\mathrm{uncurry}}}\;$は、
+  （パラメータ多相と関数型（function type）がある）プログラミング言語なら、![](./materials/lean4-curry-uncurry.png)のように、簡潔に書ける<span style="font-size: 80%; color: #888"></span>
+* 言語・エコシステムにもよるが、これらの関数（と実質的に等価<span class="footnote">$^{[1]}$</span>な操作）は空気のように使う
+* したがって、関数型プログラマにとっても、curry/uncurryの存在は比較的受け入れられそう
+
+<!-- SPEAKER NOTE:
+       …というわけで、積と冪が随伴関係にあること自体は、（自然性を強調しなければ（Theorems for Free があるので、もちろん言語の体系によるが、実際 technical にも後回しをしてよい））十分に説得しうると思います。
+       これは数倍速で話しているので、プログラマ向けでも、足並みを揃えるにはもう少し遅く話す必要はあるんですが、説明は可能だと思います。
+       
+       問題は、積と冪が随伴関係にあることを確認したあと、その随伴関係がどのようなことを言っているかというのを解釈する部分です。
+       先ほど「随伴という関係性に確かにぴったりはまっているんだなぁ、とだけ思うというのは、個人的には、結構勿体ないなと感じます」と言った部分ですね。
+       そこについて話します。
+-->
+
+<div style="position: absolute; bottom: 40px">
+<span style="font-size: 13px">
+
+<hr style="margin: 0">
+<span class="footnote">[1]</span> 例えば、発表者の手に一番馴染んでいる Scala という言語だと、Function2 という「二変数関数の型」が特別に用意されておりこちらを使うことも多い。
+
+カリー化された Function1 を Function2 に変換するのはランタイムに起こることまで考えれば厳密には uncurrying とは異なるが、
+その点を除けば同一視して差し支えないはずである。また、Scalaでは[parameter clauseを複数書けたり](https://stackoverflow.com/a/7287481)、[eta expansion](https://docs.scala-lang.org/scala3/book/fun-eta-expansion.html)という機能が存在したりしており、これまた厳密にはcurryingとは違うが、
+これらを使っていると「頭の中でcurry化する」ことが自然に求められる。
+</span>
+</div>
+
+---
+
+<!-- header: '関数型プログラマ向けの説明 ——「実装難易度」' -->
+
+（TODO: *propositions as types*, BHK解釈, CH対応へ言及する。その後、 Speculative Claim として、「これらのパラダイムの具体的な話を知らないプログラマでも、感覚的には『実装難易度』というのを、インターフェースを規定したり実装したりするときに取り扱っている*はず*である」と述べる）
+
+---
+
+<!-- header: '関数型プログラマ向けの説明 ——「実装難易度」を通して見る（$積_E \dashv 冪_E$）' -->
+
+（TODO: $積_E \dashv 冪_E$ 随伴を「実装難易度」という（informalな）言葉でただただ言い換えてみて、改めてその関係性を観察する）
+
+「同型対応というのは、その型の値を構築する難易度が（厳密に）同等である、と主張していると言っても良い（footnote: `: Prop`の場合は、この「厳密に」の部分が失われて、biimplication と isomorphism が同じになる）」
+「引数側に$\;E\;$を新たに置くと（$e: E\;$の情報を$\;B\;$を作るのに使えるから）実装が簡単になる一方、結果型に$\;E \rightarrow\;$を付けると（結果型への要求が緩和されるから）*ちょうど同じ分だけ*実装が簡単になる」と自然同型が述べていると読める。
+
+---
+
+直感的には、$A \rightarrow B\;$というのは、$B$の値の構築を完了しきるために必要な情報を$A$がすべて運んできている、ということだと思える。
+すると、引数側に$\;E\;$を置く、つまり、引数側に$\;E\;$ぶんの情報を新たに追加するのと同じくらい簡単にするには、結果型への要求を緩和する必要がある。
+
+つまり、別の（とても）簡単な随伴関係であるところの
+$x + y \geq_\mathbb{Z} z  \Longleftrightarrow x \geq_\mathbb{Z} z - y$
+と似た現象が（より複雑な圏の中で）起こっている、と読むことができる。
+（footnote: 見慣れた対象であろうからと$\mathbb{Z}$を書いたが、任意の順序群で同じことが起こる）
+（footnote: 「似た」と書いたが、これと積-冪随伴の違いこそ、随伴と圏同値を隔てるものである（順序群の話は圏同値どころか圏同型を定めている）。そのような意味で、圏同値は緩い圏同型であり、随伴は緩い圏同値になっている。「どこ」が緩くなっているのかというのに着目すると違いが分かりやすい。）
+
+---
+
+すると、積型が「情報を添加する」操作であるのに対して、関数型が（ある意味で）「情報を削減する」操作である、という見方ができる。
+
+これは、プログラマにはあまり馴染みのない、enlighteningな視点ではなかろうか。
+
+---
+
+まとめ
+
+---
+
+<!-- header: 'Appendix A: 関数型をこのように捉えてモデリングを行うことはある？' -->
+
+common ではないと思うが、以前関わったプロジェクトで、「ObjId が欠けたオブジェクト」を `ObjId -o Obj` とモデリングしたことはある。オブジェクトの型 `O1, O2, O3, ...` が大量にあり、それぞれに「Id が欠けた部分」を定義すると定義するシンボルが二倍になり、それでもいい場面はあるかもしれないが、そうしないほうが良いという判断をしたことがある。
+
+また、Reader e a を「`a`」として見られるようになるという話もある
+
+---
+
+Appendix B: 「情報を削減する」という見方のモデリング以外の応用は？
+
+- Specification by adjointness: $\partial$ for datatypes（めっちゃ面白いので読んで）
+  - One interesting application of this idea I know concerns *datatype derivatives* (Abbot, Altenkirch, Ghani, McBride, 2005; http://www.cs.nott.ac.uk/~txa/publ/jpartial.pdf) , which is a "container-like structure that has exactly one data field missing" (an abstraction of *tree zipper* (Huet, 1997)). The derivative of a container is specified as a right adjoint to product of a container in the category of linear transformations of containers (no data-field duplication or discarding), which is exactly the extension of the idea I showed today.
+
+---
+
+Appendix C: ところでモナドの話は？？？
+
+If I understand correctly, monads are very useful in either (1) giving a semantics of effectful computations (*computer scientists' view*) (2) *describing* effectful computations (*programmers' view*), and do not act as a good invitation to the theoretical side of functional programming. If one is interested in the question *what is a computation*, monads are excellent as an introductory topic. But if one is interested in *what perspective does this model give when programming*, I *think* monads don't answer that question.
