@@ -37,6 +37,16 @@ blockquote {
   margin-bottom: 0px;
 }
 
+/* 出典: https://nanos.jp/pasteldays/novel/13/135/ */
+.old-paper {
+  margin: 10px;
+  background-color: hsl(45, 100%, 95%);
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, .4), 0px 0px 30px hsl(35, 100%, 30%) inset;
+  padding: 30px 50px;
+  color: hsl(35, 100%, 15%);
+  font-family: 'Times New Roman', Times, serif;
+}
+
 </style>
 
 <!-- _class: title -->
@@ -65,18 +75,29 @@ blockquote {
 <!-- header: '自己紹介' -->
 <!-- footer: '**Categories in Tokyo #2**' -->
 
-（TODO: @hsjoihs に外注した図を貼る その１）
+<div style="margin: 0 auto;width: 80%;">
+<img src="./materials/life_of_Kory_upper_half.png" style="width: 100%; max-width: 100%" />
+</div>
 
 <!-- SPEAKER NOTE: 元々、圏論を学ぼうと思ったのは数学科の講義を受けるよりも一、二年ほど前のはずで、エフェクト付き計算の表示的意味論について学ぼうとしたときに、参考にしようとした文献がことごとく圏の言葉を用いて書かれており何を言っているか全然わからなかったので、それらを分かろうとしたというのが動機であったと記憶している。受けた圏論の講義は数学科の講義であったから、圏論を純粋に数学的な理論として理解し始めたのは、最初に学ぼうと思ってからそれなりに時が経ってからの出来事であった。 -->
 
 ---
 
+<!-- paginate: hold -->
+
 <div style="margin: 0 auto;width: 80%;">
-<img src="./materials/life_of_Kory.svg" style="width: 100%; max-width: 100%" />
+<img src="./materials/life_of_Kory_without_coloured_boxes.png" style="width: 100%; max-width: 100%" />
 </div>
 
 ---
 
+<div style="margin: 0 auto;width: 80%;">
+<img src="./materials/life_of_Kory_full.png" style="width: 100%; max-width: 100%" />
+</div>
+
+---
+
+<!-- paginate: true -->
 <!-- header: 'この発表の位置付け' -->
 
 <div id="amalgamating-uls-container">
@@ -89,7 +110,33 @@ blockquote {
 
 ---
 
-TODO: 発表アブストを quote して、「教育的観点」の話をしたいということを示す（で、なんと、僕は圏論の専門家でない上に教育の専門家でもないため、かなり speculation が入るということを断りたい…教育の専門家ではない**が、しかし、**ある種の教育というのは結構モチベーションがあるというのを次のスライドで言いたい）
+<!-- SPEAKER NOTE:
+       この発表のアブストラクトには、このようなことを書きました。
+       大体どういうことを書いたかというと、
+        - Computer Science には見るからにバリバリ応用されている
+        - しかし、ソフトウェア技術者のコミュニティと CS のコミュニティの間にそれなりの文化的障壁がある
+        - 数理的な概念を学んでもらうには、コミュニティで共有されている「直観」をうまく活用できると良いかも、
+          という話をしたい
+       みたいなことを書いたわけです
+-->
+
+<div class="old-paper" style="margin: auto auto">
+圏論は、型理論の圏論的意味論や関数型プログラミングの理論に応用が見出され、これら理論の記述に大きな影響を与えてきました。一方で、ソフトウェア技術者のコミュニティ（≠計算機科学者のコミュニティ）には、圏論に限らず数学理論全般が敬遠されがちであるという文化的障壁があり、それでもなお圏論を始めとする理論を学ぼうと果敢に挑戦する技術者は、この障壁に真っ向から向き合うことになります。本セッションでは、市井のソフトウェア技術者がどのようなところに強い直観を持ちがちであるか、という話をまず紹介し、その直観を利用して圏論的概念を学んでもらうためには、随伴概念をまず初めに教えるというのもあり得るのではないか、と、応用上の事情と教育的観点の二方向から論じてみます。
+</div>
+
+---
+
+<!-- SPEAKER NOTE: つまり、教育の話をしたいというわけです。 -->
+
+<div class="old-paper" style="margin: auto auto">
+<span style="color: #bbb;">圏論は、型理論の圏論的意味論や関数型プログラミングの理論に応用が見出され、これら理論の記述に大きな影響を与えてきました。一方で、ソフトウェア技術者のコミュニティ（≠計算機科学者のコミュニティ）には、圏論に限らず数学理論全般が敬遠されがちであるという文化的障壁があり、それでもなお圏論を始めとする理論を学ぼうと果敢に挑戦する技術者は、この障壁に真っ向から向き合うことになります。本セッションでは、市井のソフトウェア技術者がどのようなところに強い直観を持ちがちであるか、という話をまず紹介し、その直観を利用して圏論的概念を学んでもらうためには、</span>
+随伴概念をまず初めに教えるというのもあり得るのではないか、と、応用上の事情と教育的観点の二方向から論じてみます。
+</div>
+
+<!-- SPEAKER NOTE:
+       で、なんと、僕は圏論の専門家でなければ教育の専門家でもないため、どうしても speculation（憶測）に基づく話をすることにはなります。
+       しかしながら、圏論そのものにも、またある種の教育にもモチベーションはあって…
+-->
 
 ---
 
@@ -103,22 +150,24 @@ section {
 - 人々にはより良いソフトウェアを作ってもらいたいため、SWE-ingコミュニティに
   数学とCSの<u>*おいしい部分*</u>をお届けすることにそれなりに関心がある
   * <u>*おいしい部分*</u> = 「知的好奇心をくすぐられる」$\cap$「知ることが役に立つ」
-  * freer monad（`FFree`）をエフェクトシステム＆計算概念の面から説明する
-    記事<span class="footnote">$^{[1]}$</span>を書いた（'25/12）
-    <!-- `FFree` は effectful program の higher-order abstract syntax による構文木で… -->
-    - 圏論的には`FFree`は左Kan拡張[`Lan`(haskell.org)](https://hackage-content.haskell.org/package/kan-extensions-5.2.8/docs/Data-Functor-Kan-Lan.html)の応用であるとも思える<span class="footnote">$^{[2]}$</span>
-    のだが、記事では圏の話題は全くといっていいほど持ち出さず、自由代数の話を
-    ちょろっと informal にするにとどめ、計算とプログラムの話をし続けた
+  * freer monad（`FFree`）をエフェクトシステム＆計算概念の面から分解して
+    説明する記事<span class="footnote">$^{[1]}$</span>を書いた（'25/12）
+    <!-- SPEAKER NOTE: `FFree` は effectful program の higher-order abstract syntax による構文木で… -->
+    - `FFree`は左Kan拡張<a href="https://hackage-content.haskell.org/package/kan-extensions-5.2.8/docs/Data-Functor-Kan-Lan.html"><code>Lan</code><span class="footnote">$^{[2]}$</span></a>の応用であるとも思える<span class="footnote">$^{([3],\text{§2.4})}$</span>のだが、記事では
+    圏の話題は全くといっていいほど持ち出さず、自由代数の話をちょろっと
+    informal にするにとどめ、計算とプログラムの話をし続けた
       <!-- SPEAKER NOTE: 「知っている人」には「型システムを解釈するCCCの離散化からの関手の左Kan拡張」として説明すると、モノとして何なのかというところについてはすぐに説明が終わるかもしれないが、想定していた target audience ではかえって理解が難しくなるであろう、ということで、そういう話はしていない。一方自由代数のアイデアというのはどうしても大事であるという確信があったから、informal にアイデアだけを伝えるというのを試みた。 -->
   * 「随伴の話からするといいかも」という提案はそのような文脈の上にある
 
-<div style="position: absolute; bottom: 40px">
+<div style="position: absolute; bottom: 60px">
 <span style="font-size: 13px">
 
 <hr style="margin: 0">
-<span class="footnote">[1]</span> R. Kondo, "作りながら考えるエフェクトシステム", <i>n月刊ラムダノート Vol.5, No.2(2025)</i>, pp. 43-111
-
-<span class="footnote">[2]</span> O. Kiselyov, H. Ishii, "Freer monads, more extensible effects", <i>Haskell '15: Proceedings of the 2015 ACM SIGPLAN Symposium on Haskell</i>, pp. 94-105
+<div style="margin-top: 10px">
+<span class="footnote">[1]</span> R. Kondo, "作りながら考えるエフェクトシステム", <i>n月刊ラムダノート Vol.5, No.2(2025)</i>, pp. 43-111<br />
+<span class="footnote">[2]</span> <a href="https://hackage-content.haskell.org/package/kan-extensions-5.2.8/docs/Data-Functor-Kan-Lan.html">https://hackage-content.haskell.org/package/kan-extensions-5.2.8/docs/Data-Functor-Kan-Lan.html</a><br />
+<span class="footnote">[3]</span> O. Kiselyov, H. Ishii, "Freer monads, more extensible effects", <i>Haskell '15: Proceedings of the 2015 ACM SIGPLAN Symposium on Haskell</i>, pp. 94-105<br />
+</div>
 
 </span>
 </div>
@@ -127,13 +176,22 @@ section {
 
 <!-- header: 'Speculative Claims' -->
 
-<!-- SPEAKER NOTE: では、この発表でどういう話をしたいか、というところなのですが、二つの、教育に関する speculative な、つまり推測に基づく claim を提示して、それについて話していくということをさせてください。それぞれについて後で補足を入れるので、まずは読み上げておくと、（読み上げる） -->
+<!-- SPEAKER NOTE: では、この発表でどういう話をしたいか、というところなのですが、二つの、教育効果に関する speculative な、つまり憶測に基づく claim を提示して、それについて話していくということをさせてください。それぞれについて後で補足を入れるので、まずは読み上げておくと、（読み上げる） -->
+
+<style scoped>
+blockquote {
+  width: 100%;
+}
+</style>
 
 <div id="amalgamating-uls-container">
 
-- > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
+- > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話
+    （特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**
+    説明することができて、これが*十分に enlighteningである*
 
-* > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうちひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
+* > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうち
+    ひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
 
 * > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
 
@@ -141,7 +199,15 @@ section {
 
 ---
 
-> <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
+<style scoped>
+blockquote {
+  width: 100%;
+}
+</style>
+
+> <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話
+  （特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**
+  説明することができて、これが*十分に enlighteningである*
 
 （TODO: Speculative Claim 1 について補足説明を入れる。*enlightening*の話もしたい）
 
@@ -149,7 +215,15 @@ section {
 
 ---
 
-- > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうちひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
+<style scoped>
+blockquote {
+  width: 100%;
+  max-width: 100%;
+}
+</style>
+
+- > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうち
+    ひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
 
 （TODO: Speculative Claim 2 について補足説明を入れる）
 
@@ -159,9 +233,18 @@ section {
 
 <!-- header: 'Speculative Claims（再掲）' -->
 
-- > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
+<style scoped>
+blockquote {
+  width: 100%;
+  max-width: 100%;
+}
+</style>
 
-- > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうちひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
+- > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話
+    （特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
+
+- > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうち
+    ひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
 
 - > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
 
@@ -178,9 +261,11 @@ li:nth-child(n+2) {
 <!-- paginate: hold -->
 <!-- header: 'Speculative Claims（再掲）' -->
 
-- > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話（特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
+- > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話
+    （特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
 
-- > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうちひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
+- > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうち
+    ひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
 
 - > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
 
