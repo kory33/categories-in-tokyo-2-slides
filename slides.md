@@ -260,6 +260,7 @@ def uncurry {A B C} (f : A -> (B -> C)): (A × B) -> C :=
   （パラメータ多相と関数型（function type）がある）プログラミング言語なら、![](./materials/lean4-curry-uncurry.png)のように、簡潔に書ける<span style="font-size: 80%; color: #888">（次ページに解説アリ）</span>
 
 <div style="opacity: 0.15">
+
 - エコシステムにもよるが、これらの関数（と実質的に等価<span class="footnote">$^{[1]}$</span>な操作）は空気のように使う
 - したがって、関数型プログラマにとっても、curry/uncurryの存在は比較的受け入れられそう
 </div>
