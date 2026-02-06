@@ -62,7 +62,9 @@ blockquote {
 
 ---
 
-（TODO: @hsjoihs に外注した図を貼る その２）
+<div style="margin: 0 auto;width: 80%;">
+<img src="./materials/life_of_Kory.svg" style="width: 100%; max-width: 100%" />
+</div>
 
 ---
 
