@@ -45,9 +45,21 @@ jobs:
           npm install -g @marp-team/marp-cli
           npm install -g decktape
 
+
+      - name: Install neobeam theme (neobeam-embracket)
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p themes
+          # neobeam README suggests keeping a local copy instead of using a direct link
+          curl -fsSL -o themes/neobeam.css \
+          https://raw.githubusercontent.com/mikael-ros/neobeam/main/css/neobeam.css
+          curl -fsSL -o themes/neobeam-embracket.css \
+          https://raw.githubusercontent.com/mikael-ros/neobeam/main/css/neobeam-embracket.css
+
       - name: Build HTML with Marp
         run: |
-          marp slides.md -o slides.html
+          marp --theme-set themes/neobeam.css themes/neobeam-embracket.css -- slides.md -o slides.html
 
       - name: Export PDF with DeckTape
         run: |
