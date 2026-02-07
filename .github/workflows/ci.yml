@@ -1,0 +1,64 @@
+name: Build Marp PDF
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install system dependencies (fonts & libs)
+        shell: bash
+        run: |
+          sudo apt-get update
+          # Common libs needed by Chromium / DeckTape
+          sudo apt-get install -y \
+            libnss3 libatk-bridge2.0-0 libgtk-3-0 libxss1 libasound2 \
+            libgbm1 libxshmfence1 libdrm2 \
+            fonts-noto-cjk fonts-noto-cjk-extra \
+            ttf-mscorefonts-installer
+
+          # Install Spline Sans Mono (Google Fonts)
+          mkdir -p "$HOME/.local/share/fonts"
+          curl -L -o /tmp/spline-sans-mono.zip \
+            https://github.com/google/fonts/raw/main/ofl/splinesansmono/SplineSansMono%5Bwght%5D.ttf
+          # The URL above is a .ttf; keep name consistent
+          cp /tmp/spline-sans-mono.zip "$HOME/.local/share/fonts/SplineSansMono.ttf"
+
+          fc-cache -f -v
+
+      - name: Install Marp CLI & DeckTape
+        run: |
+          npm install -g @marp-team/marp-cli
+          npm install -g decktape
+
+      - name: Build HTML with Marp
+        run: |
+          marp slides.md -o slides.html
+
+      - name: Export PDF with DeckTape
+        run: |
+          decktape generic -s 1280x720 --load-pause 3000 ./slides.html ./slides.pdf
+
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: slides-pdf
+          path: slides.pdf
+          if-no-files-found: error
+          retention-days: 30
+
