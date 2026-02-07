@@ -5,7 +5,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-pdf:
@@ -64,7 +64,7 @@ jobs:
       - name: Prepare gh-pages contents
         run: |
           mkdir -p public
-          cp slides.html public/
+          cp slides.html public/index.html
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
