@@ -154,9 +154,9 @@ section {
     説明する記事<span class="footnote">$^{[1]}$</span>を書いた（'25/12）
     <!-- SPEAKER NOTE: `FFree` は effectful program の higher-order abstract syntax による構文木で… -->
     - `FFree`は左Kan拡張<a href="https://hackage-content.haskell.org/package/kan-extensions-5.2.8/docs/Data-Functor-Kan-Lan.html"><code>Lan</code><span class="footnote">$^{[2]}$</span></a>の応用であるとも思える<span class="footnote">$^{([3],\text{§2.4})}$</span>のだが、記事では
-    圏の話題は全くといっていいほど持ち出さず、自由代数の話をちょろっと
-    informal にするにとどめ、計算とプログラムの話をし続けた
-      <!-- SPEAKER NOTE: 「知っている人」には「型理論を解釈するCCCの離散化からの関手の左Kan拡張」として Lan を説明すると、モノとして何なのかというところについてはすぐに説明が終わるかもしれないが、想定していた target audience ではかえって理解が難しくなるであろう、ということで、そういう話はしていない。一方自由代数のアイデアというのはどうしても大事であるという確信があったから、informal にアイデアだけを伝えるというのを試みた。 -->
+    圏の話題は持ち出さず、一方自由代数の話を informal にするにとどめ、
+    計算とプログラムの話をし続けた
+    <!-- SPEAKER NOTE: 自由代数のアイデアというのはどうしても大事であるという確信があったから、informal にアイデアだけを伝えるというのを試みた。 -->
   * 「随伴の話からするといいかも」という提案はそのような文脈の上にある
 
 <div style="position: absolute; bottom: 60px">
@@ -191,7 +191,7 @@ blockquote {
     説明することができて、これが*十分に enlighteningである*
 
 * > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうち
-    ひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
+    ひとつ**だけ**を教えると、一般論を学んで嬉しくなれそうな人たちを**選択的に**引き寄せられる
 
 * > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
 
@@ -209,9 +209,36 @@ blockquote {
   （特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**
   説明することができて、これが*十分に enlighteningである*
 
-（TODO: Speculative Claim 1 について補足説明を入れる。*enlightening*の話もしたい）
+<!-- SPEAKER NOTE:
+        enlightening というのは、語義としては啓発的であるとか、
+        目から鱗が落ちるような、とかそういう語なんですが…
+-->
 
-<!-- SPEAKER NOTE: enlightening と言っているのは、「目から鱗」という意味であり、function typeに対する新しい視点を提供してくれる、という話をしたい。 -->
+* *enlightening* ... 啓発的、目から鱗がおちるような
+* SWE-ing の仕事の多くは、「アイデアを形式的に表現する」こと <!-- 型、プロトコル、契約… -->
+  * 「語彙力」に対応して、設計や実装の選択肢が増える
+* 積-冪随伴は、$\rightarrow\;$型という*見慣れた*型への見慣れない解釈を与えてくれる
+
+<!-- SPEAKER NOTE:
+        個人的な観測範囲での話ですが、プログラムを書く人のそれなりの割合の人が、
+        型理論ではなくプログラミング言語の方の function type のことを、
+        具体的な手続き処理を指すものの型であるという風に捉えているように思います。
+
+        プログラムの文脈ではこの視点が正しい場面ももちろん存在しているわけですが、
+        例えば、関数の集合論的な、グラフとしての解釈、つまり計算概念を内包しない「表」のような object としても
+        関数は考えられ、その考え方がかなり色々なところ（W/M型、コモナド、コンテナ型などなど）で応用できるよ、という指摘をすると、
+        それは確かに考えたことが無かった、という反応が返ってくることもあります。
+
+        だから、enlightening とはいっても、全く新しい概念を提供するという話ではなく、
+        ある意味で親しみ慣れたはずの function type の概念を別の視点から見せられるのではないか、
+        という話をしてみたいわけです。これは、日常的に使っていた語彙の、文語的だったり、
+        普段使っていた意味とは異なる意味を知るようなものに近いかもしれません。
+
+        語彙が豊かになり表現がより鋭くなるというのは、十分に「役に立つ」
+        という意味でも、enlightening であると言えるのではないかと思います。
+
+        最後の点については後でもうちょっと詳しく話すので、次の Speculative Claim 2 を見ましょうか。
+-->
 
 ---
 
@@ -222,12 +249,23 @@ blockquote {
 }
 </style>
 
+<!-- SPEAKER NOTE:
+       さっきの Speculative Claim 1 は、SWE-ing の文脈というのを多分に含んでいたわけですが、
+       こちらの主張はかなり一般的な話で、ソフトウェア工学も圏論も関係が無い話です。
+-->
+
 - > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうち
-    ひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
+    ひとつ**だけ**を教えると、一般論を学んで嬉しくなれそうな人たちを**選択的に**引き寄せられる
+  - 選択的に ... 「面白そう！」と言ってくれる場合も「面白いけど別にいいかな」と
+    言われてしまう場合もどちらもあるだろうが、それは別に良くて、
+    学びたいかどうかの判断材料を一つ与えることができる
 
-（TODO: Speculative Claim 2 について補足説明を入れる）
-
-<!-- SPEAKER NOTE: これは例えば、「魔法のように動くアプリケーションがとてもシンプルに作れる」という結果だけを見せられて、「どうですか、このエコシステムに浸かってみませんか？」と勧誘するのに近い。それで「面白そう！」と言ってくれるか「うーん、面白いけど別にいいかな」と言われてしまうかはもちろん人によるが、少なくとも、学習者に、学ぶかどうかの判断材料を一つ与えることができる！ -->
+<!-- SPEAKER NOTE:
+       これは例えば、「魔法のように動くアプリケーションがとてもシンプルに作れる」という結果だけを見せられて、
+       「どうですか、このエコシステムに浸かってみませんか？」と勧誘するのに近い。
+       それで「面白そう！」と言ってくれるか「うーん、面白いけど別にいいかな」と言われてしまうかは
+       もちろん人によるが、少なくとも、学習者に、学びたいかどうかの判断材料を一つ与えることができる！
+-->
 
 ---
 
@@ -243,8 +281,8 @@ blockquote {
 - > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話
     （特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
 
-- > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうち
-    ひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
+* > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうち
+    ひとつ**だけ**を教えると、一般論を学んで嬉しくなれそうな人たちを**選択的に**引き寄せられる
 
 - > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
 
@@ -265,7 +303,7 @@ li:nth-child(n+2) {
     （特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
 
 - > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうち
-    ひとつ**だけ**を教えると、一般論を学んで嬉しくなりそうな人たちを**適切に釣れ**る
+    ひとつ**だけ**を教えると、一般論を学んで嬉しくなれそうな人たちを**選択的に**引き寄せられる
 
 - > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
 
@@ -385,7 +423,7 @@ def uncurry {A B C} (f : A -> (B -> C)): (A × B) -> C :=
 -->
 <!-- we ought to amalgamate uls here but the lower one is hidden so forget it -->
 - 先ほど出てきた$\;\underline{\smash{\mathrm{curry}}}\;$と$\;\underline{\smash{\mathrm{uncurry}}}\;$は、
-  （パラメータ多相と関数型（function type）がある）プログラミング言語なら、![](./materials/lean4-curry-uncurry.png)のように、簡潔に書ける<span style="font-size: 80%; color: #888">（次ページに解説アリ）</span>
+  （パラメータ多相と関数型（function type）がある）プログラミング言語なら、![](./materials/lean4-curry-uncurry.png)のように、簡潔に書ける（[Lean Web Link](https://live.lean-lang.org/#codez=CYUwZgBAxgrgTnAnhA3gQQgIQgYQL4QAUkAXERgOtYCUEAtAHy7VmEaNHYc7W0kC8AKAgQwMAHYQAhhH5NiEiACNZTSISkAaZb0GDQkCbATJ0WXAWIQy7eVyY8W5CFUy1u1oSLGSADlIBLOFUiABsQABciLR1PCH8ggG5RaR1hCCA)）<span style="font-size: 80%; color: #888">（次ページに解説アリ）</span>
 
 <div style="opacity: 0.15">
 
@@ -456,7 +494,7 @@ section {
 <div id="amalgamating-uls-container">
 
 - 先ほど出てきた$\;\underline{\smash{\mathrm{curry}}}\;$と$\;\underline{\smash{\mathrm{uncurry}}}\;$は、
-  （パラメータ多相と関数型（function type）がある）プログラミング言語なら、![](./materials/lean4-curry-uncurry.png)のように、簡潔に書ける<span style="font-size: 80%; color: #888"></span>
+  （パラメータ多相と関数型（function type）がある）プログラミング言語なら、![](./materials/lean4-curry-uncurry.png)のように、簡潔に書ける（[Lean Web Link](https://live.lean-lang.org/#codez=CYUwZgBAxgrgTnAnhA3gQQgIQgYQL4QAUkAXERgOtYCUEAtAHy7VmEaNHYc7W0kC8AKAgQwMAHYQAhhH5NiEiACNZTSISkAaZb0GDQkCbATJ0WXAWIQy7eVyY8W5CFUy1u1oSLGSADlIBLOFUiABsQABciLR1PCH8ggG5RaR1hCCA)）
 * 言語・エコシステムにもよるが、これらの関数（と実質的に等価<span class="footnote">$^{[1]}$</span>な操作）は空気のように使う
 * したがって、関数型プログラマにとっても、curry/uncurryの存在は比較的受け入れられそう
 
@@ -586,7 +624,7 @@ $x + y \geq_\mathbb{Z} z  \Longleftrightarrow x \geq_\mathbb{Z} z - y$
 
 ---
 
-<!-- header: '想定質問 A: 関数型をこのように捉えてモデリングを行うことはある？' -->
+<!-- header: '想定質問 A: 関数型をこのように捉えてモデリングを行うことはある？'
 
 common ではないと思うが、以前関わったプロジェクトで、「ObjId が欠けたオブジェクト」を `ObjId -o Obj` とモデリングしたことはある。オブジェクトの型 `O1, O2, O3, ...` が大量にあり、それぞれに「Id が欠けた部分」を定義すると定義するシンボルが二倍になり、それでもいい場面はあるかもしれないが、そうしないほうが良いという判断をしたことがある。
 
@@ -594,7 +632,7 @@ common ではないと思うが、以前関わったプロジェクトで、「O
 
 ---
 
-<!-- header: '想定質問 B: 「情報を削減する」という見方のモデリング以外の応用は？' -->
+<!-- header: '想定質問 B: 「情報を削減する」という見方のモデリング以外の応用は？'
 
 - Specification by adjointness
   - 「テンソル積である」ことの普遍性/随伴による定義
@@ -603,16 +641,21 @@ common ではないと思うが、以前関わったプロジェクトで、「O
 
 ---
 
-<!-- header: '想定質問 C: なぜモナドの話をしないのか？' -->
+<!-- header: '想定質問 C: なぜモナドの話をしないのか？'
 
 Monads are very useful in either (1) giving a semantics of effectful computations (*computer scientists' view*) (2) *describing* effectful computations (*programmers' view*), and AFAIC, do not act as a good invitation to the theoretical side of functional programming. If one is interested in the question *what is a computation*, monads are excellent as an introductory topic. But if one is interested in *what perspective does this model give when programming*, monads probably don't answer that question well enough, at least not as immediately as adjoints did.
 
 ---
 
-<!-- header: '想定質問 D: 自然性の話はしないでよかったのか？' -->
+<!-- header: '想定質問 D: 自然性の話はしないでよかったのか？'
 
 （Wadler の結果について　internal parametricity がめっちゃ気になるというのも言及してよいかも）
 
 ---
 
-<!-- header: '想定質問 E:「左随伴が情報を添加し右随伴がそのぶん消す」は一般に有効な直観？' -->
+<!-- header: '想定質問 E:「左随伴が情報を添加し右随伴がそのぶん消す」は一般に有効な直観？'
+
+少なくとも、monadic adjunction についてはそう
+monadic でない adjunction もいくつか確かめてみたが、
+例えば、Disc ⊣ Forget ⊣ Indisc : Set → Top とか colim ⊣ const ⊣ lim もそう
+Galois 接続もかなりそう
