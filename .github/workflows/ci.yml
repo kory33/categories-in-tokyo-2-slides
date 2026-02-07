@@ -51,7 +51,7 @@ jobs:
 
       - name: Export PDF with DeckTape
         run: |
-          decktape generic -s 1280x720 --load-pause 3000 ./slides.html ./slides.pdf
+          decktape generic -s 1280x720 --load-pause 3000 --chrome-arg=--no-sandbox ./slides.html ./slides.pdf
 
       - name: Upload PDF artifact
         uses: actions/upload-artifact@v4
