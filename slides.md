@@ -281,7 +281,7 @@ blockquote {
 - > <u>**Speculative Claim 1**</u>: SWE-er（特に関数型プログラマ）には、随伴の基本的な話
     （特に積-冪随伴）を圏、関手、自然変換の概念をきちんと定義する**よりも前に**説明することができて、これが*十分に enlighteningである*
 
-* > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうち
+- > <u>**Speculative Claim 2**</u>: *一般に*、一般論の帰結として出てくる面白い現象のうち
     ひとつ**だけ**を教えると、一般論を学んで嬉しくなれそうな人たちを**選択的に**引き寄せられる
 
 - > <u>**Corollary (?) 3**</u>: SWE-er（特に関数型プログラマ）に随伴の話からすると、圏論一般を学んで嬉しくなることができそうな関数型プログラマを適切に motivate できる
@@ -293,6 +293,10 @@ blockquote {
 <style scoped>
 li:nth-child(n+2) {
   opacity: 0.15
+}
+blockquote {
+  width: 100%;
+  max-width: 100%;
 }
 </style>
 
