@@ -61,3 +61,15 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Prepare gh-pages contents
+        run: |
+          mkdir -p public
+          cp slides.html public/
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: public
+          force_orphan: true
