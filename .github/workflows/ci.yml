@@ -59,7 +59,7 @@ jobs:
 
       - name: Build HTML with Marp
         run: |
-          marp --theme-set themes/neobeam.css themes/neobeam-embracket.css -- slides.md -o slides.html
+          marp --theme-set themes/neobeam.css themes/neobeam-embracket.css -- --html slides.md -o slides.html
 
       - name: Export PDF with DeckTape
         run: |
