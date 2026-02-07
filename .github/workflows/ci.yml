@@ -65,6 +65,7 @@ jobs:
         run: |
           mkdir -p public
           cp slides.html public/index.html
+          cp -r materials/ public/
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
